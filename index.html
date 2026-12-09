@@ -1249,6 +1249,35 @@ html:not([data-theme="light"]){--ic0b:rgba(0,187,167,.15);--ic0:#46ecd5;--ic1b:r
 @media (max-width:767px){.fg-hbtns{width:100%}.fg-hb{flex:1 1 0;justify-content:center;padding:8px 12px}}
 .fg-hb .sm{display:none}.fg-hb span{white-space:nowrap}@media (max-width:767px){.fg-hb .lg{display:none}.fg-hb .sm{display:inline}}
 
+/* ===== แผงครึ่งจอสูงเท่ากัน + กราฟยืดเต็ม + สรุปท้ายแผง (9 ธ.ค. 69) ===== */
+.fg-grid{align-items:stretch!important}
+.fg-p.half>.fg-cols{flex:1 1 auto}
+.fg-cols{min-height:calc(var(--ch,180px) + 48px);align-items:stretch!important}
+.fg-col{justify-content:flex-end}
+.fg-col .bx{flex:1 1 auto;min-height:var(--ch,180px);align-items:flex-end}
+.fg-col .bx i{align-self:flex-end}
+/* สรุปเล็กท้ายแผง */
+.fg-mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--fg-bd)}
+.fg-mini>div{display:flex;flex-direction:column;gap:2px;padding:12px 16px;border-radius:12px;background:var(--glass-in)}
+.fg-mini span{font:400 12px/16px var(--fg-font);color:var(--fg-t3)}
+.fg-mini b{font:600 18px/28px var(--fg-font);color:var(--fg-t1);font-variant-numeric:tabular-nums}
+.fg-mini small{font:400 12px/16px var(--fg-font);color:var(--fg-t3)}
+.fg-rank{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;padding-top:16px;border-top:1px solid var(--fg-bd)}
+.fg-rank h4{margin:0 0 8px;font:600 14px/20px var(--fg-font);color:var(--fg-t2)}
+.fg-rank ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.fg-rank li{display:flex;align-items:center;justify-content:space-between;gap:8px;font:400 14px/20px var(--fg-font);color:var(--fg-t1)}
+.fg-rank li span{display:flex;align-items:center;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fg-rank li .fg-av{min-width:32px;height:32px;margin-right:8px;font-size:11px}
+.fg-rank li b{font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:767px){.fg-rank{grid-template-columns:1fr}}
+
+/* เรื่องที่ต้องตาม: ความสูงตามพาเนลข้างกัน แล้วเลื่อนดูในกรอบ (จอกว้าง ≥1280) · 9 ธ.ค. 69 */
+@media (min-width:1280px){
+ .fg-actbox{flex:1 1 0;min-height:360px;contain:size;overflow-y:auto;overscroll-behavior:contain;margin-right:-8px;padding-right:8px;scrollbar-width:thin;
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 32px),transparent);padding-bottom:24px}
+}
+.fg-actbox:focus-visible{outline:2px solid var(--ui-acc);outline-offset:4px;border-radius:12px}
+
 </style>
 </head>
 <body>
@@ -1256,7 +1285,7 @@ html:not([data-theme="light"]){--ic0b:rgba(0,187,167,.15);--ic0:#46ecd5;--ic1b:r
 <div class="head">
 <img id="logo" alt="logo">
 <div class="ptitle"><h1 id="pageTitle">หน้าแรก</h1><div class="psub" id="pageSub">ภาพรวมโซน ไตรมาสนี้เทียบเป้า</div></div>
-<div class="fg-actions"><span class="fg-upd">อัปเดต 9 ธ.ค. 69 · 11:12 น.</span>
+<div class="fg-actions"><span class="fg-upd">อัปเดต 9 ธ.ค. 69 · 11:32 น.</span>
 <button class="btn" id="themeBtn" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M3 12h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7-.7.7m0 11.4.7.7m-12.1-.7-.7.7"/></svg><span>ธีมสว่าง</span></button>
 
 </div>
@@ -3419,9 +3448,9 @@ tabsEl.querySelectorAll('.tab[data-s="status"]').forEach(b=>b.addEventListener('
   const w=Math.max(0,Math.min(100,a/max*100)),pl=p==null?null:Math.min(99.5,p/max*100);
   return `<div class="fg-bar${sel?' sel':''}"><span class="l" title="${esc(l)}">${av(esc(l))}</span><span class="tr"><i class="${c}" style="width:${Math.max(w,a>0?1:0)}%"></i>${pl==null?'':`<s style="left:${pl}%"></s>`}</span><span class="v ${c}">${v}</span></div>`;}).join('')}</div>`;};
  // cols: กราฟแท่งตั้งรายเดือน
- const cols=(labels,a,b,max,o)=>{o=o||{};const H=o.h||180;return `<div class="fg-cols">${labels.map((l,i)=>{
+ const cols=(labels,a,b,max,o)=>{o=o||{};const H=o.h||180;const pc=v=>Math.max(1.2,Math.min(100,(v||0)/max*100)).toFixed(2)+'%';return `<div class="fg-cols" style="--ch:${H}px">${labels.map((l,i)=>{
   const av=a[i],bv=b?b[i]:null;
-  return `<div class="fg-col">${o.top?`<span class="t">${o.top[i]==null?'':o.top[i]}</span>`:''}<span class="bx">${b?`<i class="prev" style="height:${Math.max(2,H*(bv||0)/max)}px"></i>`:''}${av!=null?`<i class="${o.cls?o.cls(i):''}" style="height:${Math.max(2,H*av/max)}px"></i>`:''}</span><span class="lb">${l}</span></div>`;}).join('')}</div>`;};
+  return `<div class="fg-col">${o.top?`<span class="t">${o.top[i]==null?'':o.top[i]}</span>`:''}<span class="bx">${b?`<i class="prev" style="height:${pc(bv)}"></i>`:''}${av!=null?`<i class="${o.cls?o.cls(i):''}" style="height:${pc(av)}"></i>`:''}</span><span class="lb">${l}</span></div>`;}).join('')}</div>`;};
  const legend=items=>`<div class="fg-legend">${items.map(([c,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}</div>`;
  // head: ชื่อคอลัมน์; rows: {cells,tone:{i:'up'..},cls}; o.right: index ชิดขวา, o.keep: คอลัมน์ที่เหลือบนมือถือ, o.keepMid: บนแท็บเล็ต
  const table=(head,rows,o)=>{o=o||{};const R=new Set(o.right||[]);
@@ -3514,14 +3543,16 @@ tabsEl.querySelectorAll('.tab[data-s="status"]').forEach(b=>b.addEventListener('
   const all=pick('cover','more',false);const shown=all?acts:acts.slice(0,4);
   h+='<span id="fgAnchorActs" class="fg-anchor"></span>';
   h+=panel(`เรื่องที่ต้องตาม ${acts.length} เรื่อง จาก ${nB} สาขา`,'เรื่องด่วนอยู่บนสุด บรรทัดสีส้มคือสิ่งที่สาขาทำต่อได้เลย','half',
-   acts.length?`<div class="fg-cards">${shown.map(a=>`<div class="fg-card"><div class="mt">${sev(a.sev)}<span>${esc(a.cat)} · ${esc(a.br)}</span></div><div class="is">${esc(a.msg)}</div>${a.tip?`<div class="nx">${esc(a.tip)}</div>`:''}</div>`).join('')}</div>${acts.length>4?`<button type="button" class="fg-more" data-fgmore="cover">${all?'ย่อ':'ดูอีก '+(acts.length-4)+' เรื่อง'}</button>`:''}`
+   acts.length?`<div class="fg-actbox" tabindex="0" role="region" aria-label="รายการเรื่องที่ต้องตาม"><div class="fg-cards">${shown.map(a=>`<div class="fg-card"><div class="mt">${sev(a.sev)}<span>${esc(a.cat)} · ${esc(a.br)}</span></div><div class="is">${esc(a.msg)}</div>${a.tip?`<div class="nx">${esc(a.tip)}</div>`:''}</div>`).join('')}</div></div>${acts.length>4?`<button type="button" class="fg-more" data-fgmore="cover">${all?'ย่อ':'ดูอีก '+(acts.length-4)+' เรื่อง'}</button>`:''}`
    :'<p class="fg-empty fg-up">ตอนนี้ไม่มีเรื่องต้องตาม ทุกสาขาอยู่ในเกณฑ์</p>');
   // ยอดขายเดือนล่าสุด
   const mp=ksum('Sales','Plan',[LASTM]),ma=ksum('Sales','Actual',[LASTM]),mach=mp?ma/mp*100:0,mg=ma-mp;
   const best=salesBr.map(b=>{const p=ksum('Sales','Plan',[LASTM],b);return {b,pct:p?ksum('Sales','Actual',[LASTM],b)/p*100:0};}).sort((x,y)=>y.pct-x.pct)[0];
   h+=panel(`ยอดขาย ${MS[LASTM]} 2026`,'ทุกสาขารวมกัน','half',
    stats([['เทียบเป้า',mach.toFixed(1)+'%',mach>=100?'เกินเป้า':'ต่ำกว่าเป้า',mach>=100?'up':'dn'],['ทำได้',fM(ma)],['เป้า',fM(mp)],['ต่างจากเป้า',sgnM(mg),mg>=0?'สูงกว่าเป้า':'ต่ำกว่าเป้า',mg>=0?'up':'dn']],'c2')
-   +(best?note(`สาขาที่ดีที่สุดเดือนนี้คือ ${nm(best.b)} ทำได้ ${best.pct.toFixed(1)}% ของเป้า`):''));
+   +(()=>{const L=salesBr.map(b=>{const p=ksum('Sales','Plan',[LASTM],b);return {b,pct:p?ksum('Sales','Actual',[LASTM],b)/p*100:0};}).filter(x=>x.pct>0).sort((x,y)=>y.pct-x.pct);
+     const row=x=>`<li><span>${av(nm(x.b))}</span><b class="${x.pct>=100?'fg-up':'fg-info'}">${x.pct.toFixed(1)}%</b></li>`;
+     return L.length?`<div class="fg-rank"><div><h4>ดีที่สุด 3 สาขา</h4><ul>${L.slice(0,3).map(row).join('')}</ul></div><div><h4>ต่ำสุด 3 สาขา</h4><ul>${L.slice(-3).reverse().map(row).join('')}</ul></div></div>`:'';})());
   return {html:h,sub:`ภาพรวมโซน ไตรมาส ${QNO} ปี 2026 · ข้อมูลถึง ${new Date(2026,LASTM,0).getDate()} ${MS[LASTM]}`};
  }
 
@@ -3641,7 +3672,8 @@ tabsEl.querySelectorAll('.tab[data-s="status"]').forEach(b=>b.addEventListener('
    gro.length?[`โตเร็วสุดใน ${topN} อันดับ`,esc(pName(gro[0].n)).replace(/\s*\([A-Z]+\d*\)$/,''),`${pc1(gro[0].g)} จาก ${sh(cL)}`,gro[0].g>=0?'up':'dn']:[`โตเร็วสุดใน ${topN} อันดับ`,'–','เลือกเดือนที่จะเทียบ']],'c3'));
   const adds=list.slice(0,3).filter(([n])=>ADDON_RE.test(n)).map(([n])=>pName(n).replace(/\s*\([A-Z]+\d*\)$/,''));
   h+=panel(`${topN} อันดับขายดี`,adds.length?`${thList(adds).replace(' และ ','กับ')}ติดอันดับต้นเพราะสั่งคู่กับเมนูหลักแทบทุกโต๊ะ`:`เรียงตามจำนวนที่ขายได้ใน ${sh(mL)}`,'half',
-   bars(list.map(([n,v])=>[pName(n),v,null,n0(v)]),(list[0]?list[0][1]:1)*1.06));
+   bars(list.map(([n,v])=>[pName(n),v,null,n0(v)]),(list[0]?list[0][1]:1)*1.06)+(()=>{const ls=list.reduce((t,[,v])=>t+v,0);const nUp=mj==='NONE'?null:list.filter(([n,v])=>Bq[n]&&v>Bq[n]).length;
+    return `<div class="fg-mini">${[[`${topN} อันดับรวมกัน`,n0(ls)+' ชิ้น',tot?`${(ls/tot*100).toFixed(0)}% ของที่ขายทั้งหมด`:''],['จำนวนเมนูที่ขายได้',n0(Object.values(A).filter(v=>v>0).length),`ใน ${sh(mL)}`],...(nUp==null?[]:[['ขายเพิ่มขึ้น',`${nUp} จาก ${list.length} เมนู`,`เทียบ ${sh(cL)}`]])].map(([l,v,n])=>`<div><span>${l}</span><b>${v}</b><small>${n}</small></div>`).join('')}</div>`;})());
   if(mj!=='NONE'){
    h+=panel(`เทียบกับ ${sh(cL)}`,'เมนูที่ขายลดลงควรดูว่าของขาดหรือหน้าร้านแนะนำน้อยลง','half',
     table(['เมนู',sh(cL),sh(mL),'เปลี่ยน'],list.map(([n,v])=>{const b=Bq[n]||0;const g=b?(v/b-1)*100:null;return {cells:[esc(pName(n)),b?n0(b):'–',n0(v),g==null?'ใหม่':pc1(g)],tone:{3:g==null?null:g>=0?'up':'dn'}};}),{right:[1,2,3],keep:[0,2,3]}));
@@ -3775,7 +3807,10 @@ tabsEl.querySelectorAll('.tab[data-s="status"]').forEach(b=>b.addEventListener('
   const ser=YM.map(y=>agg(D.filter(d=>d.ym===y&&(br==='ALL'||d.code===br))));
   const allUnder=ser.every(s=>s.a<=s.t);const smx=Math.max(...ser.map(s=>Math.max(s.a,s.t)))*1.06;
   h+=panel(br==='ALL'?'ทั้งโซนรายเดือน':`${nm(br)} รายเดือน`,`ฟ้าคือค่าแรงจริง เทาคือเป้า (%)${allUnder?' ทุกรอบยังต่ำกว่าเป้า':''}`,'half',
-   legend([['var(--fg-s3)','เป้า'],['var(--fg-blue)','ค่าแรงจริง']])+cols(YM.map(mOf),ser.map(s=>s.a),ser.map(s=>s.t),smx,{h:window.innerWidth>=768?150:110,cls:()=>'blue'}));
+   legend([['var(--fg-s3)','เป้า'],['var(--fg-blue)','ค่าแรงจริง']])+cols(YM.map(mOf),ser.map(s=>s.a),ser.map(s=>s.t),smx,{h:window.innerWidth>=768?150:110,cls:()=>'blue'})+(()=>{
+    const ok=ser.map((s,i)=>({i,a:s.a,d:s.a-s.t})).filter(x=>x.a>0);if(!ok.length)return '';
+    const avA=ok.reduce((t,x)=>t+x.a,0)/ok.length,b1=ok.slice().sort((x,y)=>x.d-y.d)[0],w1=ok.slice().sort((x,y)=>y.d-x.d)[0];
+    return `<div class="fg-mini">${[[`เฉลี่ย ${mOf(YM[ok[0].i])}–${mOf(YM[ok[ok.length-1].i])}`,avA.toFixed(2)+'%',`${ok.length} รอบ`],['รอบที่ดีที่สุด',mOf(YM[b1.i]),`ต่ำกว่าเป้า ${Math.abs(b1.d).toFixed(2)}%`],['รอบที่ใกล้เป้าที่สุด',mOf(YM[w1.i]),w1.d>0?`เกินเป้า ${w1.d.toFixed(2)}%`:`ต่ำกว่าเป้า ${Math.abs(w1.d).toFixed(2)}%`]].map(([l,v,n])=>`<div><span>${l}</span><b>${v}</b><small>${n}</small></div>`).join('')}</div>`;})());
   const SUM=(COLDATA.summary||[]).slice().sort((a,b)=>a.avgVar-b.avgVar);
   const r0=YM[0],r1=YM[YM.length-1];
   h+=panel('สรุปทั้งปีรายสาขา',`เฉลี่ย ${mOf(r0)}–${mOf(r1)} เรียงจากสาขาที่ประหยัดได้มากที่สุด`,'full',
