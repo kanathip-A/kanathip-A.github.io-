@@ -1110,6 +1110,145 @@ html[data-theme="light"]{--hd-a:#000000;--hd-b:#666666}
 *{scrollbar-width:thin;scrollbar-color:var(--fg-s3) transparent}
 @media print{#pageTitle,.fg-hero .big{-webkit-text-fill-color:currentColor!important;color:#000!important;background:none!important}}
 
+/* ===== แบบใหม่ตามตัวอย่าง "AI-Powered Doctor CRM Dashboard" (Figma Make) · 9 ธ.ค. 69 =====
+   แผงเรียบสีขาว ขอบบาง เงาอ่อน · สีหลักเขียวน้ำทะเล (teal) · เมนูที่เลือกเป็นพื้นอ่อน+ตัวอักษร teal · หัวหน้าแรกเป็นแถบไล่สี teal
+   สเกล 4/8/12/16/24 · radius 8/12/16 · motion bezier(.22,1,.36,1) · สีข้อมูลในกราฟ (ส้ม/เขียว/แดง) คงเดิม */
+html{--ui-acc:#14b8a6;--ui-acc-d:#5eead4;--ui-acc-bg:rgba(20,184,166,.14);--ui-hero-a:#0f766e;--ui-hero-b:#0e7490;
+ --fg-page:#121212;--fg-s1:#1c1c1e;--fg-s2:#26262a;--fg-bd:#2e2e33;
+ --glass-p:var(--fg-s1);--glass-in:var(--fg-s2);--glass-bd:var(--fg-bd);--glass-hi:transparent;--glass-sh:0 1px 2px rgba(0,0,0,.3);--glass-dlg:var(--fg-s1)}
+html[data-theme="light"]{--ui-acc:#0d9488;--ui-acc-d:#0f766e;--ui-acc-bg:#f0fdfa;--ui-hero-a:#0f766e;--ui-hero-b:#0e7490;
+ --fg-page:#f8fafc;--fg-s1:#ffffff;--fg-s2:#f1f5f9;--fg-s3:#e2e8f0;--fg-bd:#e5e7eb;--fg-t1:#0f172a;--fg-t2:#334155;--fg-t3:#64748b;
+ --glass-p:#ffffff;--glass-in:#f8fafc;--glass-bd:#e5e7eb;--glass-hi:transparent;--glass-sh:0 1px 2px rgba(16,24,40,.05);--glass-dlg:#ffffff}
+html::before{display:none!important}
+.fg-p,nav#tabnav,.btn,.fg-dlg{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.fg-p{border-radius:16px!important;box-shadow:var(--glass-sh)!important}
+.fg-ph h3{font:600 18px/28px var(--fg-font)!important}
+.fg-ph p{font:400 14px/20px var(--fg-font)!important}
+/* เมนูซ้าย */
+nav#tabnav{background:var(--fg-s1)!important;box-shadow:var(--glass-sh)!important}
+.tab{font-weight:500!important}
+nav#tabnav .tab.on,.tabnav .tab.on,.tab.on{background:var(--ui-acc-bg)!important;color:var(--ui-acc-d)!important;box-shadow:none!important;font-weight:600!important}
+nav#tabnav .tab.on svg,.tabnav .tab.on .ti{color:var(--ui-acc-d)!important;stroke:currentColor}
+.tab:hover:not(.on){background:var(--fg-s2)!important}
+/* ปุ่มสลับ / ปุ่มคำอธิบาย / ช่องเลือก */
+.fg-seg{background:var(--fg-s2);border-color:transparent}
+.fg-seg button.on{background:var(--fg-s1);color:var(--ui-acc-d);box-shadow:0 1px 2px rgba(16,24,40,.12)}
+.fg-hint{background:var(--ui-acc-bg);border-color:transparent;color:var(--ui-acc-d)}
+.fg-hint i{background:var(--ui-acc);color:#fff}
+.fg-f select,.fg-f input{background-color:var(--fg-s1)!important;border:1px solid var(--fg-bd)!important;border-radius:12px!important}
+.fg-f select:focus-visible{outline:2px solid var(--ui-acc)!important;outline-offset:2px}
+.fg-dlg-ok{background:var(--ui-acc)!important;color:#fff!important}
+/* ตัวเลขสรุปเป็นกล่องอ่อน ๆ */
+.fg-p:not(.hero) .fg-stat{background:var(--glass-in);border:1px solid var(--fg-bd);border-radius:12px;padding:16px}
+/* ตาราง: แถวชี้แล้วพื้นอ่อน */
+@media (hover:hover){.fg-t tbody tr:hover td{background:var(--glass-in)!important}}
+/* หัวหน้าแรก: แถบไล่สี teal แบบตัวอย่าง */
+.fg-p.hero{background:linear-gradient(110deg,var(--ui-hero-a),var(--ui-hero-b))!important;border-color:transparent!important;color:#fff;position:relative;overflow:hidden}
+.fg-p.hero::after{content:'';position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:9999px;background:rgba(255,255,255,.08);pointer-events:none}
+.fg-p.hero .fg-ph h3,.fg-p.hero .big,.fg-p.hero .fg-stat .v{color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important}
+.fg-p.hero .fg-ph p,.fg-p.hero .brs,.fg-p.hero .fg-stat .l{color:rgba(255,255,255,.92)!important}
+.fg-p.hero .sum{color:#fff!important;font-weight:600}
+.fg-p.hero .fg-stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:16px}
+.fg-p.hero .fg-seg{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.18)}
+.fg-p.hero .fg-seg button{color:rgba(255,255,255,.9)}
+.fg-p.hero .fg-seg button.on{background:#fff;color:var(--ui-hero-a)}
+.fg-p.hero .fg-seg button:focus-visible{outline-color:#fff}
+/* หัวข้อหน้า: ตัวทึบสีเดียว (เลิกไล่สีตัวอักษร) */
+#pageTitle{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--fg-t1)!important;letter-spacing:-.01em!important}
+.fg-p:not(.hero) .fg-hero .big{background:none!important;-webkit-text-fill-color:currentColor!important;color:var(--fg-t1)!important}
+#iosTabbar button.on,#iosTabbar button[aria-current]{background:var(--ui-acc-bg)!important;color:var(--ui-acc-d)!important}
+
+/* ===== สีทั้งหมดตามแบบ MediCare CRM (Tailwind v4) ทุกค่า · 9 ธ.ค. 69 =====
+   teal-500 #00bba7 · teal-600 #009689 · teal-700 #00786f · teal-50 #f0fdfa · cyan-600 #0092b8
+   slate-50 #f8fafc · slate-100 #f1f5f9 · slate-200 #e2e8f0 · slate-400 #90a1b9 · slate-500 #62748e · slate-600 #45556c · slate-900 #0f172b
+   green-600 #00a63e · green-700 #008236 · green-100 #dcfce7 · red-500 #fb2c36 · red-600 #e7000b · blue-600 #155dfc · blue-100 #dbeafe
+   purple-600 #9810fa · amber-600 #e17100 · amber-700 #bb4d00 · yellow-100 #fef9c2 */
+html[data-theme="light"]{--fg-page:#f8fafc;--fg-s1:#ffffff;--fg-s2:#f1f5f9;--fg-s3:#e2e8f0;--fg-bd:#e2e8f0;
+ --fg-t1:#0f172b;--fg-t2:#45556c;--fg-t3:#62748e;--fg-tick:#90a1b9;
+ --fg-ok:#00a63e;--fg-bad:#e7000b;--fg-warn:#bb4d00;--fg-blue:#155dfc;--fg-info:#e17100;--fg-act:#009689;--fg-sevh:#fef2f2;--fg-sevm:#fef9c2;
+ --ui-acc:#009689;--ui-acc-d:#00786f;--ui-acc-bg:#f0fdfa;
+ --glass-p:#ffffff;--glass-in:#f8fafc;--glass-bd:#e2e8f0;--glass-sh:0 1px 3px 0 rgba(0,0,0,.1),0 1px 2px -1px rgba(0,0,0,.1);--glass-dlg:#ffffff}
+html:not([data-theme="light"]){--fg-act:#00bba7;--fg-info:#fd9a00;--fg-ok:#05df72;--fg-bad:#ff6467;--fg-warn:#ffb900;--fg-blue:#51a2ff;
+ --ui-acc:#00bba7;--ui-acc-d:#46ecd5;--ui-acc-bg:rgba(0,187,167,.14)}
+/* แถบหัวหน้าแรก: ไล่สีเหมือนตัวอย่าง teal-500 → teal-600 → cyan-600 */
+.fg-p.hero{background:linear-gradient(to right,#00bba7 0%,#009689 50%,#0092b8 100%)!important;border-radius:16px!important}
+.fg-p.hero .fg-stat,.fg-p.hero .fg-seg{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.2)!important;border-radius:16px}
+.fg-p.hero .fg-seg button.on{color:#00786f}
+/* การ์ดและกล่อง: ขาว มุม 14 เงา shadow-sm */
+.fg-p{border-radius:14px!important;border:1px solid rgba(0,0,0,.06)!important}
+.fg-p:not(.hero) .fg-stat{background:#fff;border:1px solid #e2e8f0;border-radius:14px}
+html:not([data-theme="light"]) .fg-p:not(.hero) .fg-stat{background:var(--fg-s2);border-color:var(--fg-bd)}
+html:not([data-theme="light"]) .fg-p{border-color:var(--fg-bd)!important}
+/* กราฟแท่งรายเดือน: ปีนี้เป็นสีหลัก teal เหมือนตัวอย่าง */
+.fg-col .bx i[class=""],.fg-col .bx i:not([class]){background:var(--ui-acc)}
+/* ป้าย/เบดจ์แบบ pill ของตัวอย่าง */
+.fg-sev.h{background:#fef2f2!important;color:#e7000b!important}
+.fg-sev.m{background:#fef9c2!important;color:#bb4d00!important}
+.fg-hint i,.fg-dlg-ok{background:#009689!important;color:#fff!important}
+.fg-dlg-ok:hover{background:#00786f!important}
+#pageTitle{color:var(--fg-t1)!important}
+.fg-col .bx i.bad{background:var(--fg-bad)}
+
+/* ===== ความพรีเมี่ยมชุด 2 (9 ธ.ค. 69) — ไอคอนการ์ด · ป้าย pill · วงกลมรหัสสาขา · แถบตัวกรอง · ปุ่มลัด · กระดิ่ง · การ์ดล่างเมนู · สเกลตัวเลข =====
+   ไอคอนกล่องสี teal/blue/green/purple ตามแบบ · spacing 4/8/12/16/24 · radius 8/12/14/full */
+html[data-theme="light"]{--ic0b:#f0fdfa;--ic0:#009689;--ic1b:#eff6ff;--ic1:#155dfc;--ic2b:#f0fdf4;--ic2:#00a63e;--ic3b:#faf5ff;--ic3:#9810fa;
+ --pl-up-b:#dcfce7;--pl-up:#008236;--pl-dn-b:#fef2f2;--pl-dn:#c10007;--pl-wn-b:#fef9c2;--pl-wn:#bb4d00;--pl-in-b:#fff7ed;--pl-in:#c2410c;--pl-mu-b:#f1f5f9;--pl-mu:#45556c}
+html:not([data-theme="light"]){--ic0b:rgba(0,187,167,.15);--ic0:#46ecd5;--ic1b:rgba(81,162,255,.15);--ic1:#8ec5ff;--ic2b:rgba(5,223,114,.14);--ic2:#7bf1a8;--ic3b:rgba(192,132,252,.16);--ic3:#dab2ff;
+ --pl-up-b:rgba(5,223,114,.14);--pl-up:#7bf1a8;--pl-dn-b:rgba(255,100,103,.16);--pl-dn:#ffa2a2;--pl-wn-b:rgba(255,185,0,.16);--pl-wn:#ffd230;--pl-in-b:rgba(253,154,0,.16);--pl-in:#ffb86a;--pl-mu-b:var(--fg-s2);--pl-mu:var(--fg-t2)}
+/* การ์ดตัวเลข: ไอคอนมุมขวาบน */
+.fg-stat.ico{position:relative;padding-right:64px!important}
+.fg-ico{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:14px;flex:none}
+.fg-stat.ico .fg-ico{position:absolute;right:16px;top:16px}
+.fg-ico svg{width:22px;height:22px}
+.fg-ico.c0{background:var(--ic0b);color:var(--ic0)}.fg-ico.c1{background:var(--ic1b);color:var(--ic1)}.fg-ico.c2{background:var(--ic2b);color:var(--ic2)}.fg-ico.c3{background:var(--ic3b);color:var(--ic3)}
+.fg-stat .n{display:inline-flex;align-items:center;gap:4px}
+.fg-stat .n svg.tr{width:14px;height:14px;flex:none}
+/* สเกลตัวเลข: ใหญ่สุด 60 · การ์ด 30 · มือถือ 48/24 */
+.fg-hero .big{font-size:60px!important;line-height:60px!important}
+.fg-stat .v{font-size:30px!important;line-height:36px!important;font-weight:600!important}
+@media (max-width:767px){.fg-hero .big{font-size:48px!important;line-height:48px!important}.fg-stat .v{font-size:24px!important;line-height:32px!important}.fg-stat.ico{padding-right:56px!important}.fg-stat.ico .fg-ico{width:36px;height:36px;border-radius:12px;right:12px;top:12px}.fg-stat.ico .fg-ico svg{width:18px;height:18px}}
+/* ป้าย pill */
+.fg-pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:8px;font:500 12px/16px var(--fg-font);white-space:nowrap}
+.fg-pill.p-up{background:var(--pl-up-b);color:var(--pl-up)}.fg-pill.p-dn{background:var(--pl-dn-b);color:var(--pl-dn)}.fg-pill.p-warn{background:var(--pl-wn-b);color:var(--pl-wn)}
+.fg-pill.p-info{background:var(--pl-in-b);color:var(--pl-in)}.fg-pill.p-mut,.fg-pill.p-pri{background:var(--pl-mu-b);color:var(--pl-mu)}
+/* วงกลมรหัสสาขา */
+.fg-av{display:inline-grid;place-items:center;min-width:36px;height:36px;padding:0 4px;margin-right:12px;border-radius:9999px;background:var(--ic0b);color:var(--ui-acc-d);font:600 12px/16px var(--fg-font);vertical-align:middle;flex:none}
+.fg-bar .l .fg-av{min-width:32px;height:32px;margin-right:8px;font-size:11px}
+.fg-bar .l{display:flex;align-items:center;overflow:hidden}
+@media (max-width:767px){.fg-bar .l .fg-av{display:none}.fg-av{min-width:32px;height:32px;margin-right:8px}}
+/* แถบตัวกรอง (ไม่เป็นการ์ด) */
+.fg-fbar{flex:0 0 100%;max-width:100%;display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin:-8px 0 4px}
+.fg-fbar .fg-f{flex:0 1 220px;min-width:140px}
+.fg-fbar .fg-f label{font:500 12px/16px var(--fg-font)!important;color:var(--fg-t3)!important}
+.fg-fbar .fg-f select{height:40px;background-color:var(--fg-s1)!important;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+@media (max-width:767px){.fg-fbar .fg-f{flex:1 1 140px}}
+.fg-anchor{display:block;flex:0 0 100%;height:0;scroll-margin-top:96px}
+/* แถบหัวหน้าแรก: คำทักทาย + ปุ่มลัด + สีเข้มขึ้นให้ตัวเล็กอ่านชัด (≥4.5:1) */
+.fg-p.hero{background:linear-gradient(to right,#00786f 0%,#00727a 50%,#007595 100%)!important}
+.fg-hello{display:block;font:500 16px/24px var(--fg-font);color:rgba(255,255,255,.95);margin-bottom:4px}
+.fg-hrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.fg-hrow .fg-seg{margin-bottom:0}
+.fg-hbtns{display:flex;flex-wrap:wrap;gap:8px}
+.fg-hb{appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border-radius:8px;border:1px solid rgba(255,255,255,.7);background:transparent;color:#fff;font:600 14px/20px var(--fg-font);transition:background .3s cubic-bezier(.22,1,.36,1)}
+.fg-hb svg{width:16px;height:16px}
+.fg-hb.solid{background:#fff;color:#00786f;border-color:#fff}
+.fg-hb:hover{background:rgba(255,255,255,.14)}.fg-hb.solid:hover{background:#f0fdfa}
+.fg-hb em{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:9999px;background:#fb2c36;color:#fff;font:600 12px/20px var(--fg-font);text-align:center}
+.fg-hb:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* กระดิ่ง */
+.fg-bell{position:relative}
+.fg-bell em,.fg-mbell em{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:9999px;background:#fb2c36;color:#fff;font:600 12px/20px var(--fg-font);text-align:center}
+.fg-mbell{position:relative}.fg-mbell em{position:absolute;top:-4px;right:-4px}
+@media (max-width:1100px){.fg-bell span{display:none}}
+/* การ์ดล่างเมนูซ้าย */
+.fg-navcard{margin-top:auto;display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--fg-page);border:1px solid var(--fg-bd)}
+.fg-navcard .fg-ico{width:36px;height:36px;border-radius:12px}.fg-navcard .fg-ico svg{width:18px;height:18px}
+.fg-navcard b{display:block;font:600 14px/20px var(--fg-font);color:var(--fg-t1)}
+.fg-navcard span:not(.fg-ico){display:block;font:400 12px/16px var(--fg-font);color:var(--fg-t3)}
+@media (max-width:767px){.fg-navcard{display:none}}
+@media (max-width:767px){.fg-hbtns{width:100%}.fg-hb{flex:1 1 0;justify-content:center;padding:8px 12px}}
+.fg-hb .sm{display:none}.fg-hb span{white-space:nowrap}@media (max-width:767px){.fg-hb .lg{display:none}.fg-hb .sm{display:inline}}
+
 </style>
 </head>
 <body>
@@ -1117,7 +1256,7 @@ html[data-theme="light"]{--hd-a:#000000;--hd-b:#666666}
 <div class="head">
 <img id="logo" alt="logo">
 <div class="ptitle"><h1 id="pageTitle">หน้าแรก</h1><div class="psub" id="pageSub">ภาพรวมโซน ไตรมาสนี้เทียบเป้า</div></div>
-<div class="fg-actions"><span class="fg-upd">อัปเดต 7 ธ.ค. 69 · 14:19 น.</span>
+<div class="fg-actions"><span class="fg-upd">อัปเดต 9 ธ.ค. 69 · 11:12 น.</span>
 <button class="btn" id="themeBtn" type="button" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M3 12h1m8-9v1m8 8h1m-9 8v1M5.6 5.6l.7.7m12.1-.7-.7.7m0 11.4.7.7m-12.1-.7-.7.7"/></svg><span>ธีมสว่าง</span></button>
 
 </div>
@@ -1573,7 +1712,7 @@ const THEME_COLORS={dark:{txt:'#ffffff',lbl:'#d1d1d6',mut:'#98989f',mut2:'#d1d1d
 const T=Object.assign({},THEME_COLORS.dark);
 const REDUCED=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
 function savedTheme(){try{return localStorage.getItem('kpiTheme')}catch(e){return null}}
-let THEME=savedTheme()==='light'?'light':'dark';   // ค่าเริ่มต้น = มืด (ตามที่เลือกไว้)
+let THEME=savedTheme()==='dark'?'dark':'light';   // ค่าเริ่มต้น = สว่าง ตามแบบ MediCare (9 ธ.ค. 69) · ถ้าเคยเลือกธีมไว้จะใช้ตามที่เลือก
 Object.assign(T,THEME_COLORS[THEME]);
 document.documentElement.dataset.theme=THEME;
 
@@ -1727,6 +1866,8 @@ function setTheme(name){
  [render,renderProd,renderComplaints,renderQSC,renderCOL,renderReviews,renderCOG,renderWaste,renderUsage,renderCover]
   .forEach(f=>{try{f()}catch(e){}});
 }
+// ป้ายปุ่มธีมให้ตรงกับธีมตอนเปิดหน้า (9 ธ.ค. 69: ค่าเริ่มต้นเป็นสว่างแล้ว)
+(function(){const b=document.getElementById('themeBtn');if(!b)return;if(THEME==='light'){b.setAttribute('aria-pressed','true');b.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg><span>ธีมมืด</span>';}})();
 if(REDUCED.addEventListener)REDUCED.addEventListener('change',()=>{applyChartTheme();});
 
 function render(){
@@ -3258,13 +3399,25 @@ tabsEl.querySelectorAll('.tab[data-s="status"]').forEach(b=>b.addEventListener('
  const TONE={up:'fg-up',dn:'fg-dn',warn:'fg-warn',info:'fg-info',pri:'fg-pri',mut:'fg-mut'};
 
  // ---------- ชิ้นส่วน (ตรงกับคอมโพเนนต์ใน Figma) ----------
- const panel=(title,hint,span,body)=>`<div class="fg-p ${span==='half'?'half':''}"><div class="fg-ph"><h3>${title}</h3>${hint?`<p>${hint}</p>`:''}</div>${body}</div>`;
- const stats=(items,cls)=>`<div class="fg-stats ${cls||''}" style="--c:${items.length}">${items.map(([l,v,n,t])=>`<div class="fg-stat"><span class="l">${l}</span><b class="v">${v}</b>${n?`<span class="n ${t?TONE[t]:''}">${n}</span>`:''}</div>`).join('')}</div>`;
+ // ไอคอนเส้น (ชุดเดียวกับแบบ MediCare) · 9 ธ.ค. 69
+ const IC={trend:'<path d="M22 7 13.5 15.5l-5-5L2 17"/><path d="M16 7h6v6"/>',down:'<path d="M22 17 13.5 8.5l-5 5L2 7"/><path d="M16 17h6v-6"/>',
+  bill:'<path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2Z"/><path d="M8 8h8M8 12h8M8 16h5"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',star:'<path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+  msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',store:'<path d="m2 7 2-4h16l2 4"/><path d="M4 7v13h16V7"/><path d="M2 7h20"/><path d="M9 20v-6h6v6"/>',
+  check:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',pkg:'<path d="m7.5 4.3 9 5.2"/><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/>',
+  chart:'<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>',bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',alert:'<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>',arrow:'<path d="M5 12h14M12 5l7 7-7 7"/>'};
+ const svg=(k,c)=>`<svg class="${c||''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||IC.chart}</svg>`;
+ const icoOf=l=>{l=String(l).replace(/<[^>]+>/g,'');return /ไม่ผ่าน|ต้องติดตาม|ตกบ่อย|เรื้อรัง|เกิน/.test(l)?'alert':/บิล/.test(l)?'bill':/ลูกค้า|คน|พนักงาน/.test(l)?'users':/คอมเพลน|เคส|บ่น|รีวิวทั้งหมด/.test(l)?'msg':/คะแนน|รีวิว|ดาว/.test(l)?'star':/ค่าแรง|เวลา|เดือนที่/.test(l)?'clock':/ต้นทุน|ของเสีย|ใช้|สินค้า|วัตถุดิบ/.test(l)?'pkg':/ผ่าน|ครบ|ถึงเป้า/.test(l)?'check':/สาขา/.test(l)?'store':/เป้า|%|สัดส่วน/.test(l)?'target':'trend';};
+ const NAME2CODE={};Object.entries(BNAMES).forEach(([c,n])=>{NAME2CODE[n]=c;});
+ const av=v=>{if(typeof v!=='string'||!v)return v;const m=v.match(/^(▸ )?([\s\S]+)$/);if(!m)return v;let c=NAME2CODE[m[2]];if(!c){const k=Object.keys(NAME2CODE).find(n=>m[2].startsWith(n+' ')||m[2].startsWith(n+'('));c=k&&NAME2CODE[k];}return c?`${m[1]||''}<span class="fg-av" aria-hidden="true">${c.replace(' FPR','')}</span>${m[2]}`:v;};
+ const isPill=v=>typeof v==='string'&&v.length<=22&&!/\d/.test(v.replace(/<[^>]+>/g,''))&&!/</.test(v);
+ const panel=(title,hint,span,body)=>`<div class="fg-p ${span==='half'?'half':span==='hero'?'hero':''}"><div class="fg-ph"><h3>${title}</h3>${hint?`<p>${hint}</p>`:''}</div>${body}</div>`;
+ const stats=(items,cls)=>{const hero=/c3h/.test(cls||'');return `<div class="fg-stats ${cls||''}" style="--c:${items.length}">${items.map(([l,v,n,t],i)=>`<div class="fg-stat${hero?'':' ico'}">${hero?'':`<span class="fg-ico c${i%4}">${svg(icoOf(l))}</span>`}<span class="l">${l}</span><b class="v">${v}</b>${n?`<span class="n ${t?TONE[t]:''}">${!hero&&(t==='up'||t==='dn')?svg(t==='up'?'trend':'down','tr'):''}${n}</span>`:''}</div>`).join('')}</div>`;};
  // rows: [label, act, plan|null, valueText, opt]  → สีเขียว = ถึงเป้า, ส้ม = ยังไม่ถึง, ฟ้า = ไม่มีเป้า
  const bars=(rows,max,o)=>{o=o||{};return `<div class="fg-bars">${rows.map(([l,a,p,v,sel])=>{
   const over=p==null?null:(o.lower?a<=p:a>=p);const c=over===null?'':(over?'up':'info');
   const w=Math.max(0,Math.min(100,a/max*100)),pl=p==null?null:Math.min(99.5,p/max*100);
-  return `<div class="fg-bar${sel?' sel':''}"><span class="l" title="${esc(l)}">${esc(l)}</span><span class="tr"><i class="${c}" style="width:${Math.max(w,a>0?1:0)}%"></i>${pl==null?'':`<s style="left:${pl}%"></s>`}</span><span class="v ${c}">${v}</span></div>`;}).join('')}</div>`;};
+  return `<div class="fg-bar${sel?' sel':''}"><span class="l" title="${esc(l)}">${av(esc(l))}</span><span class="tr"><i class="${c}" style="width:${Math.max(w,a>0?1:0)}%"></i>${pl==null?'':`<s style="left:${pl}%"></s>`}</span><span class="v ${c}">${v}</span></div>`;}).join('')}</div>`;};
  // cols: กราฟแท่งตั้งรายเดือน
  const cols=(labels,a,b,max,o)=>{o=o||{};const H=o.h||180;return `<div class="fg-cols">${labels.map((l,i)=>{
   const av=a[i],bv=b?b[i]:null;
@@ -3274,9 +3427,9 @@ tabsEl.querySelectorAll('.tab[data-s="status"]').forEach(b=>b.addEventListener('
  const table=(head,rows,o)=>{o=o||{};const R=new Set(o.right||[]);
   const cl=i=>[R.has(i)?'r':'',o.keep&&!o.keep.includes(i)?'xm':'',o.keepMid&&!o.keepMid.includes(i)?'xt':''].filter(Boolean).join(' ');
   return `<div class="fg-tw"><table class="fg-t"><thead><tr>${head.map((h,i)=>`<th class="${cl(i)}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>{const c=r.cells||r,t=r.tone||{};
-   return `<tr class="${r.cls||''}">${c.map((v,i)=>`<td class="${cl(i)} ${t[i]?TONE[t[i]]:''}">${v==null?'':v}</td>`).join('')}</tr>`;}).join('')}</tbody></table></div>`;};
+   return `<tr class="${r.cls||''}">${c.map((v,i)=>{const tn=t[i];const pill=tn&&isPill(v);return `<td class="${cl(i)} ${tn&&!pill?TONE[tn]:''}">${v==null?'':pill?`<span class="fg-pill p-${tn}">${v}</span>`:av(v)}</td>`;}).join('')}</tr>`;}).join('')}</tbody></table></div>`;};
  const sel=(id,label,opts,val)=>`<div class="fg-f"><label for="${id}">${label}</label><select id="${id}">${opts.map(([v,t])=>`<option value="${v}"${String(v)===String(val)?' selected':''}>${t}</option>`).join('')}</select></div>`;
- const filters=list=>panel('ตัวกรอง',null,'full',`<div class="fg-filters">${list.join('')}</div>`);
+ const filters=list=>`<div class="fg-fbar" role="group" aria-label="ตัวกรอง">${list.join('')}</div>`;
  const note=s=>`<p class="fg-note">${s}</p>`;
  const sev=s=>s>=3?'<span class="fg-sev h">สูง</span>':'<span class="fg-sev m">กลาง</span>';
  const brOpts=(list,allLabel)=>[['ALL',allLabel||'ทุกสาขา'],...list.map(b=>[b,nm(b)])];
@@ -3330,11 +3483,15 @@ tabsEl.querySelectorAll('.tab[data-s="status"]').forEach(b=>b.addEventListener('
   const figs=[['ทำได้จริง',fM(act)],[partial?'เป้าถึง '+MS[LASTM]:'เป้า '+PSHORT,fM(plan)]];if(partial)figs.push(['เป้า'+(per==='Y'?'ทั้งปี':'ทั้ง '+PSHORT),fM(qPlan)]);
   const seg=`<div class="fg-seg" role="group" aria-label="ช่วงเวลา">${[['M','รายเดือน'],['Q','รายไตรมาส'],['Y','รายปี']].map(([k,l])=>`<button type="button" data-fgseg="cover:per:${k}" aria-pressed="${per===k}" class="${per===k?'on':''}">${l}</button>`).join('')}</div>`;
   const mx=Math.max(116,Math.ceil(Math.max(...arr.map(x=>x.pct))+4));
-  let h=panel(`${PNAME} ยอดขายเทียบเป้าโซน`,hint,'full',
-   seg+`<div class="fg-hero"><div class="hl"><span class="big">${ach.toFixed(1)}%</span><span class="sum ${diff>=0?'fg-up':'fg-info'}">${diff>=0?'ทั้งโซนเกินเป้า':'ทั้งโซนต่ำกว่าเป้า'} ฿${(Math.abs(diff)/1e6).toFixed(2)}M</span><span class="brs">ถึงเป้า ${onT} จาก ${arr.length} สาขา</span></div>${stats(figs,'c3h')}</div>
-    <p class="fg-sub">แต่ละสาขาเทียบเป้า ${doneLbl} (ขีดตั้ง = เป้า 100%)</p>${bars(arr.slice().sort((x,y)=>x.pct-y.pct).map(x=>[nm(x.b),x.pct,100,x.pct.toFixed(1)+'%']),mx)}`);
+  const nActs=(window.__fgActs||[]).length;
+  const hb=`<div class="fg-hbtns"><button type="button" class="fg-hb solid" data-fgscroll="fgAnchorActs">${svg('alert')}<span class="lg">เรื่องที่ต้องตาม</span><span class="sm">ต้องตาม</span>${nActs?` <em>${nActs}</em>`:''}</button><button type="button" class="fg-hb" data-fgscroll="fgAnchorScore">${svg('chart')}<span class="lg">ตารางคะแนนสาขา</span><span class="sm">คะแนนสาขา</span></button></div>`;
+  let h=panel(`${PNAME} ยอดขายเทียบเป้าโซน`,hint,'hero',
+   `<div class="fg-hrow">${seg}${hb}</div><div class="fg-hero"><div class="hl"><span class="big">${ach.toFixed(1)}%</span><span class="sum ${diff>=0?'fg-up':'fg-info'}">${diff>=0?'ทั้งโซนเกินเป้า':'ทั้งโซนต่ำกว่าเป้า'} ฿${(Math.abs(diff)/1e6).toFixed(2)}M</span><span class="brs">ถึงเป้า ${onT} จาก ${arr.length} สาขา</span></div>${stats(figs,'c3h')}</div>
+`);
+  h+=panel(`แต่ละสาขาเทียบเป้า ${doneLbl}`,'ขีดตั้งคือเป้า 100% · เรียงจากสาขาที่ต่ำสุด','full',bars(arr.slice().sort((x,y)=>x.pct-y.pct).map(x=>[nm(x.b),x.pct,100,x.pct.toFixed(1)+'%']),mx));
   // สาขาไหนต้องช่วยก่อน
   const sr=scoreRows();
+  h+='<span id="fgAnchorScore" class="fg-anchor"></span>';
   const kL=MS[KLAST],cL=MLAST.COL?MS[MLAST.COL]:'–',oL=MLAST.COGs?MS[MLAST.COGs]:'–',qL=MLAST.QSC?MS[MLAST.QSC]:'–';
   const dlg=`<dialog class="fg-dlg" id="fgDlgScore" aria-labelledby="fgDlgScoreT"><div class="fg-dlg-in">
    <div class="fg-dlg-h"><h3 id="fgDlgScoreT">คะแนนคิดยังไง</h3><button type="button" class="fg-dlg-x" data-fgclose aria-label="ปิด"></button></div>
@@ -3355,6 +3512,7 @@ tabsEl.querySelectorAll('.tab[data-s="status"]').forEach(b=>b.addEventListener('
   // เรื่องที่ต้องตาม
   const acts=(window.__fgActs||[]);const nB=new Set(acts.map(a=>a.br)).size;
   const all=pick('cover','more',false);const shown=all?acts:acts.slice(0,4);
+  h+='<span id="fgAnchorActs" class="fg-anchor"></span>';
   h+=panel(`เรื่องที่ต้องตาม ${acts.length} เรื่อง จาก ${nB} สาขา`,'เรื่องด่วนอยู่บนสุด บรรทัดสีส้มคือสิ่งที่สาขาทำต่อได้เลย','half',
    acts.length?`<div class="fg-cards">${shown.map(a=>`<div class="fg-card"><div class="mt">${sev(a.sev)}<span>${esc(a.cat)} · ${esc(a.br)}</span></div><div class="is">${esc(a.msg)}</div>${a.tip?`<div class="nx">${esc(a.tip)}</div>`:''}</div>`).join('')}</div>${acts.length>4?`<button type="button" class="fg-more" data-fgmore="cover">${all?'ย่อ':'ดูอีก '+(acts.length-4)+' เรื่อง'}</button>`:''}`
    :'<p class="fg-empty fg-up">ตอนนี้ไม่มีเรื่องต้องตาม ทุกสาขาอยู่ในเกณฑ์</p>');
@@ -3387,7 +3545,7 @@ tabsEl.querySelectorAll('.tab[data-s="status"]').forEach(b=>b.addEventListener('
   const hi=gr.slice().sort((a,b)=>b.g-a.g)[0],lo=gr.slice().sort((a,b)=>a.g-b.g)[0];
   const nt=!gr.length?'':up.length===gr.length?`ทุกเดือนสูงกว่าปีก่อน เดือนที่โตมากสุดคือ ${MS[hi.m]} (${pc1(hi.g)}) ส่วน ${MS[lo.m]} โตน้อยสุด (${pc1(lo.g)})`
    :`${gr.length-up.length} เดือนต่ำกว่าปีก่อน ต่ำสุดคือ ${MS[lo.m]} (${pc1(lo.g)}) เดือนที่โตมากสุดคือ ${MS[hi.m]} (${pc1(hi.g)})`;
-  h+=panel('ยอดขายรายเดือน','แท่งเทาคือปี 2025 แท่งส้มคือปี 2026 (ล้านบาท)','full',legend([['var(--fg-s3)','2025'],['var(--fg-info)','2026']])
+  h+=panel('ยอดขายรายเดือน','แท่งเทาคือปี 2025 แท่งเขียวน้ำทะเลคือปี 2026 (ล้านบาท)','full',legend([['var(--fg-s3)','2025'],['var(--ui-acc)','2026']])
    +cols(MS.slice(1),A,Bv,mx,{h:window.innerWidth>=768?200:140,top:window.innerWidth>=768?A.map(v=>v==null?'':v.toFixed(1)):null})+note(nt));
   // แต่ละสาขาโต
   const yb=B9.map(b=>{const a=S(rowsOf(2025,ms,b),'net'),c2=S(rowsOf(2026,ms,b),'net');return {b,a,c:c2,g:a?(c2/a-1)*100:0};}).sort((x,y)=>y.g-x.g);
@@ -3589,7 +3747,7 @@ tabsEl.querySelectorAll('.tab[data-s="status"]').forEach(b=>b.addEventListener('
   const series=br==='ALL'?yAvg:QMs.map(m=>{const s=QSC.summary.find(x=>x.month===m&&x.code===br);return s?s.score:null;});
   const lo=series.reduce((b,v,i)=>v!=null&&(b<0||v<series[b])?i:b,-1);
   h+=panel(br==='ALL'?'คะแนนเฉลี่ยโซนรายเดือน':`คะแนน ${nm(br)} รายเดือน`,lo>=0?`${mOf(QMs[lo])} ต่ำสุดของปีที่ ${series[lo].toFixed(1)}`:'','half',
-   cols(QMs.map(mOf),series,null,100,{h:window.innerWidth>=768?160:110,top:series.map(v=>v==null?'':v.toFixed(0)),cls:i=>series[i]>=85?'up':series[i]>=80?'warn':''}));
+   cols(QMs.map(mOf),series,null,100,{h:window.innerWidth>=768?160:110,top:series.map(v=>v==null?'':v.toFixed(0)),cls:i=>series[i]>=85?'up':series[i]>=80?'warn':'bad'}));
   const top=(QSC.top||[]).filter(t=>(cat==='ALL'||t.category===cat)&&(br==='ALL'||String(t.branches).includes(br+'('))).slice(0,5);
   const tb=s=>String(s||'').split(',').map(x=>x.trim().replace(/\(\d+\)/,'')).filter(Boolean).slice(0,3).join(', ');
   h+=panel('ข้อที่ตกบ่อยทั้งโซน',`${top.length} ข้อแรกเรียงตามอัตราไม่ผ่าน${br!=='ALL'?` เฉพาะข้อที่ ${nm(br)} ตกด้วย`:''} ใช้จัดลำดับการอบรมได้เลย`,'full',
@@ -3713,7 +3871,7 @@ tabsEl.querySelectorAll('.tab[data-s="status"]').forEach(b=>b.addEventListener('
   else{const kset=new Set(key);items=[...key,...items.filter(it=>!kset.has(it)).sort((a,b)=>tot(b)-tot(a))];}
   items=items.slice(0,q?60:20);
   const nB=usB.length;const keep=[0,...[4,7].filter(i=>i<nB).map(i=>i+2)];const keepMid=[0,2,4,5,7,8].filter(i=>i<nB+2);
-  h+=panel('เทียบการใช้ระหว่างสาขา',cj==='NONE'?'ถ้าสาขาไหนใช้สูงผิดสัดส่วนกับยอดขาย ลองเช็กการตัดแต่งและของเสีย (สีเหลือง = ใช้มากสุดของแถว)':`ตัวเลขเล็กคือเปลี่ยนจาก ${usM[+cj]} (สีเหลือง = ใช้มากสุดของแถว)`,'full',
+  h+=panel('เทียบการใช้ระหว่างสาขา',cj==='NONE'?'ถ้าสาขาไหนใช้สูงผิดสัดส่วนกับยอดขาย ลองเช็กการตัดแต่งและของเสีย (สีส้มเข้ม = ใช้มากสุดของแถว)':`ตัวเลขเล็กคือเปลี่ยนจาก ${usM[+cj]} (สีส้มเข้ม = ใช้มากสุดของแถว)`,'full',
    items.length?table(['สินค้า','หน่วย',...usB],items.map(it=>{const v=it.v[mi]||[],pv=cj==='NONE'?null:(it.v[+cj]||[]);const mx=Math.max(...v);
     return {cells:[esc(it.name),it.unit,...v.map((x,i)=>{const d=pv&&pv[i]?(x/pv[i]-1)*100:null;return n0(x||0)+(d==null?'':`<br><small class="${d>0?'fg-dn':'fg-up'}" style="font-size:12px">${pc1(d)}</small>`);})],tone:Object.fromEntries(v.map((x,i)=>[i+2,x===mx&&x>0?'warn':null]))};}),{right:usB.map((_,i)=>i+2),keep,keepMid})
    :'<p class="fg-empty">ไม่พบสินค้าที่ค้นหา</p>');
@@ -3769,10 +3927,22 @@ tabsEl.querySelectorAll('.tab[data-s="status"]').forEach(b=>b.addEventListener('
    if((window.innerWidth||1024)<768&&w.scrollWidth>w.clientWidth+2&&w.classList)w.classList.add('cards');});}
  let _rz;if(window.addEventListener)window.addEventListener('resize',()=>{clearTimeout(_rz);_rz=setTimeout(()=>{const h=$('fg-'+CUR);cardify(h);},150);});
  window.fgDraw=draw;
+ // กระดิ่ง "เรื่องที่ต้องตาม" (หัวหน้า + มือถือ) และการ์ดข้อมูลล่างเมนูซ้าย · 9 ธ.ค. 69
+ (function(){try{const n=(window.__fgActs||[]).length;
+  const act=document.querySelector('.head .fg-actions'),th=$('themeBtn');
+  if(act&&th&&!$('fgBell')){const b=document.createElement('button');b.type='button';b.className='btn fg-bell';b.id='fgBell';b.dataset.fgscroll='fgAnchorActs';b.dataset.fgpage='cover';b.setAttribute('aria-label','เรื่องที่ต้องตาม '+n+' เรื่อง');
+   b.innerHTML=svg('bell','ic')+'<span>เรื่องที่ต้องตาม</span>'+(n?'<em>'+n+'</em>':'');act.insertBefore(b,th);}
+  const mt=$('fgMobTheme');if(mt&&mt.parentElement&&!$('fgMobBell')){const c=document.createElement('button');c.type='button';c.className='fg-circ fg-mbell';c.id='fgMobBell';c.dataset.fgscroll='fgAnchorActs';c.dataset.fgpage='cover';c.setAttribute('aria-label','เรื่องที่ต้องตาม '+n+' เรื่อง');
+   c.innerHTML=svg('bell')+(n?'<em>'+n+'</em>':'');mt.parentElement.insertBefore(c,mt);}
+  const nav=$('tabnav');if(nav&&!$('fgNavCard')){const up=(document.querySelector('.fg-upd')||{}).textContent||'';const d=document.createElement('div');d.id='fgNavCard';d.className='fg-navcard';
+   d.innerHTML='<span class="fg-ico c0">'+svg('clock')+'</span><div><b>ข้อมูลถึง '+new Date(2026,LM,0).getDate()+' '+MS[LM]+'</b><span>'+esc(up.replace(/ · .*/,''))+'</span></div>';nav.appendChild(d);}
+ }catch(e){}})();
  // ปุ่มสลับช่วงเวลา (data-fgseg="page:key:value") และ dialog (data-fgdlg / data-fgclose) · 5 ธ.ค. 69
  if(document.addEventListener)document.addEventListener('click',e=>{const t=e.target;if(!t||!t.closest)return;
   const sg=t.closest('[data-fgseg]');if(sg){const [pg,k,v]=sg.dataset.fgseg.split(':');ST[pg]=Object.assign(ST[pg]||{},{[k]:v});draw(pg);return;}
   const op=t.closest('[data-fgdlg]');if(op){const d=$(op.dataset.fgdlg);if(d&&d.showModal){d.showModal();}return;}
+  const sc=t.closest('[data-fgscroll]');if(sc){const go=()=>{const a=$(sc.dataset.fgscroll);if(a&&a.scrollIntoView)a.scrollIntoView({behavior:REDUCED&&REDUCED.matches?'auto':'smooth',block:'start'});};
+   if(sc.dataset.fgpage&&CUR!==sc.dataset.fgpage){const tb=document.querySelector('.tab[data-s="'+sc.dataset.fgpage+'"]');if(tb)tb.click();setTimeout(go,80);}else go();return;}
   if(t.closest('[data-fgclose]')){const d=t.closest('dialog');if(d)d.close();return;}
   if(t.tagName==='DIALOG')t.close();});
  function show(page){CUR=page;draw(page);
